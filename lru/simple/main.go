@@ -91,3 +91,33 @@ func main() {
 	fmt.Println(c.Get("3"))
 	fmt.Println(c.Get("1"))
 }
+
+func trailingZeroes(n int) int {
+	if n <= 4 {
+		return 0
+	}
+
+	result := 0
+
+	f := []int{2, 4}
+	for i := 5; i <= n; i++ {
+		multiply(&f, i)
+	}
+
+	for i := range f {
+		if f[i] == 0 {
+			result++
+		}
+	}
+
+	return result
+}
+
+func multiply(f []int, n int) []int {
+	res := make([]int, len(f))
+	inMind := 0
+
+	for i := len(*f) - 1; i >= 0; i-- {
+		*f[i] *= n
+	}
+}
